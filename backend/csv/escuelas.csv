@@ -1,0 +1,35 @@
+codigo,nombre,nit,nivel
+pamp,Pampumay,45816115,Primaria
+urba,Urbana,2242928K,Primaria
+agua,Aguacate Telesecundaria,94626030,Diversificado
+buevistele,Buena Vista Telesecundaria,94689717,Diversificado
+buevispri,Buena Vista Primaria,22391320,Primaria
+cam,La Campana,36054968,Primaria
+rio,Rio Chaparron,48966282,Primaria
+cei,Ceiba,22390510,Primaria
+cua,Cuajilote,71906134,Primaria
+dur,Durazno,22426604,Primaria
+esp,El Espino,37370197,Primaria
+est,Estrella,30135338,Primaria
+flo,Flor de Cafe,96236140,Primaria
+pla,Plan de Lazaro,98714694,Primaria
+lom,La Loma,46052585,Primaria
+man,Manzanilla,98547992,Primaria
+pie,Piedras Negras,94606501,Diversificado
+ald,Aldea Nueva,22440577,Primaria
+san,San Nicolas,22431683,Primaria
+pac,Pacayal,54964431,Primaria
+pas,Pastoria,22447830,Primaria
+pin,Pinalito Pirmaria,22444971,Primaria
+pintel,Pinalito Telesecundaria,94520119,Diversificado
+que,Quequesquillo,22440925,Primaria
+lag,Laguna Seca,101791313,Diversificado
+tec,Instituto Tecnologico,120345870,Diversificado
+urb,Zapote,22444912,Primaria
+zun,Zunzo,33188734,Primaria
+zuntel,Zunzo Telesecundaria,98227343,Diversificado
+pru,Escuela de Pruebas,123456,Primaria
+pru2,Escuela de Pruebas 2,1234567,Diversificado
+hie,Hierba Buena,96549580,Diversificado
+escopcadiver,Escuela Diversificado OPC A,aaaaaaaaa,Diversificado
+escopcbdiver,Escuela Diversificado OPC B,bbbbbbbbbb,Diversificado

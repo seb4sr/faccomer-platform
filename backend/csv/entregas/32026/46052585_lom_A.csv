@@ -1,0 +1,13 @@
+codigo,nombre,cantidad,precio,subtotal,subtotal_productos
+mai,Libras de maiz blanco de produccion local,5,2.5,12.50,1162.50
+fri,Libras de frijol en grano de produccion local,4,5.25,21.00,1953.00
+fid,Paquetes de 200 gramos de pasta (fideo ITALIANA),3,3.25,9.75,906.75
+pla1,Unidades de plátano semi-maduro grande,3,3.5,10.50,976.50
+cor,Paquetes de 400 gramos Harina de corazon de trigo Maely,1,7.75,7.75,720.75
+lech,Paquete de 350 gr Leche de vaca en polvo (DOS PINOS),1,30.25,30.25,2813.25
+hue,"Unidades de huevo fresco blanco,  de gallina de producción local*",30,1.5,45.00,4185.00
+manz,Libra de manzana criolla,2,12.0,24.00,2232.00
+ceb,Libras de cebolla,3,5.0,15.00,1395.00
+tom,Libras de tomate rojo de cocina mediano,3,5.0,15.00,1395.00
+pep,Unidades de pepino,3,3.5,10.50,976.50
+ace,Botella de aceite IDEAL de 445 ml,1,14.75,14.75,1371.75

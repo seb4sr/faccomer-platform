@@ -1,0 +1,11 @@
+codigo,nombre,cantidad,precio,subtotal,subtotal_productos
+mai,Libras de maiz blanco de produccion local,4,2.5,10.00,600.00
+fri,Libras de frijol en grano de produccion local,3,5.25,15.75,945.00
+pap,Libras de papa,2,6.0,12.00,720.00
+cor,Paquetes de 400 gramos Harina de corazon de trigo Maely,1,7.75,7.75,465.00
+pro,Carne Vegetal (PROTEMAS),1,6.5,6.50,390.00
+hue,"Unidades de huevo fresco blanco,  de gallina de producción local*",20,1.5,30.00,1800.00
+manz,Libra de manzana criolla,1,12.0,12.00,720.00
+ceb,Libras de cebolla,3,5.0,15.00,900.00
+tom,Libras de tomate rojo de cocina mediano,3,5.0,15.00,900.00
+ace,Botella de aceite IDEAL de 445 ml,1,14.75,14.75,885.00
