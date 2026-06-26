@@ -1,0 +1,8 @@
+{
+  "opcion": "C",
+  "nivel": "Primaria",
+  "productos": [
+    { "codigo": "mai", "nombre": "Libras de maiz blanco de produccion local", "cantidad": 3, "precio": 2.5 },
+    { "codigo": "arr", "nombre": "Libras de arroz blanco en grano",           "cantidad": 3, "precio": 5.5 }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "carpeta": "32026",
+  "nit": "bbbbbbbbbb",
+  "codigo_escuela": "escopcbdiver",
+  "opcion": "B",
+  "cantidad_alumnos": 9,
+  "filas": [
+    {
+      "codigo": "mai",
+      "nombre": "Libras de maiz blanco de produccion local",
+      "cantidad": "4",
+      "precio": "2.5"
+    },
+    {
+      "codigo": "fri",
+      "nombre": "Libras de frijol en grano de produccion local",
+      "cantidad": "4",
+      "precio": "5.25"
+    },
+    {
+      "codigo": "pap",
+      "nombre": "Libras de papa",
+      "cantidad": "2",
+      "precio": "6.0"
+    },
+    {
+      "codigo": "cor",
+      "nombre": "Paquetes de 400 gramos Harina de corazon de trigo Maely",
+      "cantidad": "1",
+      "precio": "7.75"
+    },
+    {
+      "codigo": "pro",
+      "nombre": "Carne Vegetal (PROTEMAS)",
+      "cantidad": "1",
+      "precio": "6.5"
+    },
+    {
+      "codigo": "hue",
+      "nombre": "Unidades de huevo fresco blanco,  de gallina de producción local*",
+      "cantidad": "20",
+      "precio": "1.5"
+    },
+    {
+      "codigo": "manz",
+      "nombre": "Libra de manzana criolla",
+      "cantidad": "1",
+      "precio": "12.0"
+    },
+    {
+      "codigo": "ceb",
+      "nombre": "Libras de cebolla",
+      "cantidad": "3",
+      "precio": "5.0"
+    },
+    {
+      "codigo": "tom",
+      "nombre": "Libras de tomate rojo de cocina mediano",
+      "cantidad": "3",
+      "precio": "5.0"
+    },
+    {
+      "codigo": "ace",
+      "nombre": "Botella de aceite IDEAL de 445 ml",
+      "cantidad": "1",
+      "precio": "14.75"
+    }
+  ]
+}

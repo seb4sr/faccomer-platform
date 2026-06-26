@@ -37,7 +37,7 @@ function ExtraordinariaForm() {
   const [guardado, setGuardado] = useState(false);
   const [error, setError] = useState("");
 
-  const nombreArchivo = nit && codigo && opcion ? `${nit}_${codigo}_${opcion}.csv` : "nit_codigo_opcion.csv";
+  const nombreArchivo = nit && codigo && opcion ? `${nit}_${codigo}_${opcion}.json` : "nit_codigo_opcion.json";
 
   useEffect(() => {
     if (!nivel || !opcion) return;

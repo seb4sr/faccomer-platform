@@ -1,0 +1,394 @@
+[
+  {
+    "codigo": "azu",
+    "nombre": "Paquetes de 500 gramos azúcar blanca Caña Real",
+    "precio": 5.0,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "inc",
+    "nombre": "Harina de mezclas vegetales nutricionalmente mejoradas (INCAPARINA) paquete de 450gr",
+    "precio": 11.75,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "ace",
+    "nombre": "Botella de aceite IDEAL de 445 ml",
+    "precio": 14.75,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Botella",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "cor",
+    "nombre": "Paquetes de 400 gramos Harina de corazon de trigo Maely",
+    "precio": 7.75,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "lech",
+    "nombre": "Paquete de 350 gr Leche de vaca en polvo (DOS PINOS)",
+    "precio": 30.5,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "fid",
+    "nombre": "Paquetes de 200 gramos de pasta (fideo ITALIANA)",
+    "precio": 3.25,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "mosh",
+    "nombre": "Avena en hojuela (mosh QUAKER) paquete de 360gr",
+    "precio": 11.0,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "pro",
+    "nombre": "Carne Vegetal (PROTEMAS)",
+    "precio": 6.5,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "mas",
+    "nombre": "Harina de maiz mixtalizada (MASECA)",
+    "precio": 11.5,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "cer",
+    "nombre": "Paquete de 300gr Avena de Cerevita",
+    "precio": 17.55,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "fri",
+    "nombre": "Libras de frijol en grano de produccion local",
+    "precio": 5.25,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "yuc",
+    "nombre": "Libras de Yuca",
+    "precio": 0.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "pap",
+    "nombre": "Libras de papa",
+    "precio": 6.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "agu",
+    "nombre": "Unidades de Aguacate",
+    "precio": 7.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "zan",
+    "nombre": "Unidades de Zanahoria",
+    "precio": 4.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "wis",
+    "nombre": "Unidades de Guisquil",
+    "precio": 4.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "ceb",
+    "nombre": "Libras de cebolla",
+    "precio": 5.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "dur",
+    "nombre": "Unidades de Durazno",
+    "precio": 0.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "pla1",
+    "nombre": "Unidades de plátano semi-maduro grande",
+    "precio": 3.5,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "tom",
+    "nombre": "Libras de tomate rojo de cocina mediano",
+    "precio": 5.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "rab",
+    "nombre": "Manojo de rabano",
+    "precio": 0.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Manojo",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "chi",
+    "nombre": "Unidades de Chile Pimiento",
+    "precio": 3.5,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "ejo",
+    "nombre": "Libras de ejote",
+    "precio": 8.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "ban",
+    "nombre": "Unidades de banano",
+    "precio": 0.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "pep",
+    "nombre": "Unidades de pepino",
+    "precio": 3.5,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "rem",
+    "nombre": "Unidad de Remolacha",
+    "precio": 3.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "nar",
+    "nombre": "Unidades de Naranja",
+    "precio": 2.5,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "mel",
+    "nombre": "Unidades de melocoton",
+    "precio": 0.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "guc",
+    "nombre": "Unidades de guicoy",
+    "precio": 0.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "manz",
+    "nombre": "Libra de manzana criolla",
+    "precio": 12.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "man",
+    "nombre": "Unidades de Mango",
+    "precio": 4.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "san1",
+    "nombre": "Unidades de Sandia (1)",
+    "precio": 12.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "per",
+    "nombre": "Unidades de Pera",
+    "precio": 0.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "melo",
+    "nombre": "Unidades de melon (1)",
+    "precio": 12.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "hab",
+    "nombre": "Paquete de 400 gr Harina de Haba",
+    "precio": 7.75,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "hinol",
+    "nombre": "Paquete de 400 gr Harina de Pinol",
+    "precio": 7.75,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "sal",
+    "nombre": "Libra de sal",
+    "precio": 1.25,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "aus",
+    "nombre": "Paquete de 350 gr Leche de vaca en polvo (Australina)",
+    "precio": 30.0,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "cod",
+    "nombre": "Paquetes de 200 gramos de pasta (coditos ITALIANA)",
+    "precio": 3.5,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Paquete",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "san2",
+    "nombre": "Unidades de Sandia (2)",
+    "precio": 11.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "san3",
+    "nombre": "Unidades de Sandia (3)",
+    "precio": 14.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "melo2",
+    "nombre": "Unidades de melon (2)",
+    "precio": 12.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "pla2",
+    "nombre": "Unidades de plátano semi-maduro mediano",
+    "precio": 3.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "bro",
+    "nombre": "Unidad de Brocoli",
+    "precio": 5.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "hue",
+    "nombre": "Unidades de huevo fresco blanco,  de gallina de producción local*",
+    "precio": 1.5,
+    "clasificacion": "No Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "pin",
+    "nombre": "Unidades de Piña",
+    "precio": 12.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Unidad",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "arr",
+    "nombre": "Libras de arroz blanco en grano",
+    "precio": 5.5,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "tam",
+    "nombre": "Libra de tamarindo",
+    "precio": 20.0,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  },
+  {
+    "codigo": "mai",
+    "nombre": "Libras de maiz blanco de produccion local",
+    "precio": 2.5,
+    "clasificacion": "Perecedero",
+    "unidad_medida": "Libra",
+    "precio_compra": ""
+  }
+]

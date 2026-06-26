@@ -1,0 +1,7 @@
+{
+  "opcion": "D",
+  "nivel": "Primaria",
+  "productos": [
+    { "codigo": "mai", "nombre": "Libras de maiz blanco de produccion local", "cantidad": 4, "precio": 2.5 }
+  ]
+}

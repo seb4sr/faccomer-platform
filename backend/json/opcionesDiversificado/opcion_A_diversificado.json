@@ -1,0 +1,17 @@
+{
+  "opcion": "A",
+  "nivel": "Diversificado",
+  "productos": [
+    { "codigo": "mai",  "nombre": "Libras de maiz blanco de produccion local",                                            "cantidad": 3,  "precio": 2.5   },
+    { "codigo": "fri",  "nombre": "Libras de frijol en grano de produccion local",                                        "cantidad": 4,  "precio": 5.25  },
+    { "codigo": "pla1", "nombre": "Unidades de plátano semi-maduro grande",                                               "cantidad": 3,  "precio": 3.5   },
+    { "codigo": "mosh", "nombre": "Avena en hojuela (mosh QUAKER) paquete de 360gr",                                      "cantidad": 1,  "precio": 11.0  },
+    { "codigo": "inc",  "nombre": "Harina de mezclas vegetales nutricionalmente mejoradas (INCAPARINA) paquete de 450gr", "cantidad": 1,  "precio": 11.75 },
+    { "codigo": "hue",  "nombre": "Unidades de huevo fresco blanco,  de gallina de producción local*",                    "cantidad": 20, "precio": 1.5   },
+    { "codigo": "manz", "nombre": "Libra de manzana criolla",                                                             "cantidad": 1,  "precio": 12.0  },
+    { "codigo": "tom",  "nombre": "Libras de tomate rojo de cocina mediano",                                              "cantidad": 2,  "precio": 5.0   },
+    { "codigo": "ace",  "nombre": "Botella de aceite IDEAL de 445 ml",                                                    "cantidad": 1,  "precio": 14.75 },
+    { "codigo": "ceb",  "nombre": "Libras de cebolla",                                                                    "cantidad": 2,  "precio": 5.0   },
+    { "codigo": "arr",  "nombre": "Libras de arroz blanco en grano",                                                      "cantidad": 1,  "precio": 5.5   }
+  ]
+}

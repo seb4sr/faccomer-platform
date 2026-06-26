@@ -7,6 +7,7 @@ interface Producto {
   codigo: string;
   nombre: string;
   precio: string;
+  precio_compra: string;
   clasificacion: string;
   unidad_medida: string;
 }
@@ -17,7 +18,7 @@ function EditarForm() {
   const codigoOriginal = params.get("codigo") ?? "";
 
   const [producto, setProducto] = useState<Producto | null>(null);
-  const [form, setForm] = useState({ nombre: "", precio: "", unidad_medida: "", codigo: "" });
+  const [form, setForm] = useState({ nombre: "", precio: "", precio_compra: "", unidad_medida: "", codigo: "" });
   const [error, setError] = useState("");
   const [guardado, setGuardado] = useState(false);
 
@@ -28,7 +29,7 @@ function EditarForm() {
         const encontrado = data.find(p => p.codigo === codigoOriginal) ?? null;
         setProducto(encontrado);
         if (encontrado) {
-          setForm({ nombre: encontrado.nombre, precio: encontrado.precio, unidad_medida: encontrado.unidad_medida, codigo: encontrado.codigo });
+          setForm({ nombre: encontrado.nombre, precio: encontrado.precio, precio_compra: encontrado.precio_compra ?? "", unidad_medida: encontrado.unidad_medida, codigo: encontrado.codigo });
         }
       });
   }, [codigoOriginal]);
@@ -85,15 +86,31 @@ function EditarForm() {
           />
 
           <input
-            value={form.precio}
-            onChange={e => setForm({ ...form, precio: e.target.value })}
-            placeholder="Precio"
+            value={form.precio_compra}
+            onChange={e => setForm({ ...form, precio_compra: e.target.value })}
+            placeholder="Precio Compra"
             type="number"
             min="0"
             step="0.01"
-            required
             className="border border-gray-400 rounded-lg py-2 px-4 text-center text-gray-700 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 w-full"
           />
+          <div className="flex flex-col gap-1">
+            <input
+              value={form.precio}
+              onChange={e => setForm({ ...form, precio: e.target.value })}
+              placeholder="Precio Venta"
+              type="number"
+              min="0"
+              step="0.01"
+              required
+              className="border border-gray-400 rounded-lg py-2 px-4 text-center text-gray-700 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 w-full"
+            />
+            {form.precio_compra && (
+              <p className="text-xs text-center text-blue-500 font-medium">
+                Precio venta sugerido: Q{(Math.ceil(parseFloat(form.precio_compra) * 1.25 / 0.25) * 0.25).toFixed(2)}
+              </p>
+            )}
+          </div>
           <input
             value={form.unidad_medida}
             onChange={e => setForm({ ...form, unidad_medida: e.target.value })}

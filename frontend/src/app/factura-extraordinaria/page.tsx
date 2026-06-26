@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import ConfirmModal from "../components/ConfirmModal";
 
 const AZUL = "#003F87";
 
@@ -25,6 +26,8 @@ export default function FacturaExtraordinaria() {
   const [sugerenciasProducto, setSugerenciasProducto] = useState<Producto[]>([]);
 
   const [filas, setFilas] = useState<FilaFactura[]>([]);
+  const [editando, setEditando] = useState<string | null>(null);
+  const [confirmarEliminar, setConfirmarEliminar] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("http://localhost:5000/api/v1/escuelas").then(r => r.json()).then(setEscuelas);
@@ -67,22 +70,41 @@ export default function FacturaExtraordinaria() {
     setBusquedaProducto(""); setSugerenciasProducto([]);
   }
 
-  function editarCantidad(codigo: string, valor: string) {
-    const n = parseFloat(valor);
-    setFilas(prev => prev.map(f =>
-      f.codigo === codigo ? { ...f, cantidad: isNaN(n) || n < 0 ? 0 : n } : f
-    ));
+  function editarFila(codigo: string, campo: keyof FilaFactura, valor: string) {
+    setFilas(prev => prev.map(f => {
+      if (f.codigo !== codigo) return f;
+      if (campo === "cantidad") {
+        const n = parseFloat(valor);
+        return { ...f, cantidad: isNaN(n) || n < 0 ? 0 : n };
+      }
+      if (campo === "precio") {
+        const n = parseFloat(valor);
+        return { ...f, precio: isNaN(n) || n < 0 ? 0 : n };
+      }
+      return { ...f, [campo]: valor };
+    }));
   }
 
   function eliminarFila(codigo: string) {
     setFilas(prev => prev.filter(f => f.codigo !== codigo));
+    if (editando === codigo) setEditando(null);
+    setConfirmarEliminar(null);
   }
 
   const totalSubtotal = filas.reduce((a, f) => a + f.cantidad * f.precio, 0);
   const totalIva = totalSubtotal * 12 / 112;
 
+  const filaAEliminar = filas.find(f => f.codigo === confirmarEliminar);
+
   return (
     <>
+      {confirmarEliminar && filaAEliminar && (
+        <ConfirmModal
+          mensaje={`¿Eliminar "${filaAEliminar.nombre}" de la factura?`}
+          onConfirmar={() => eliminarFila(confirmarEliminar)}
+          onCancelar={() => setConfirmarEliminar(null)}
+        />
+      )}
       <style>{`
         @page { margin: 0; }
         @media print {
@@ -92,29 +114,29 @@ export default function FacturaExtraordinaria() {
         }
       `}</style>
 
-      <main className="min-h-screen bg-gray-100 p-6">
-        <div className="w-full bg-white rounded-3xl border border-gray-300 p-8 flex flex-col gap-5 min-h-[580px]">
+      <main className="min-h-screen bg-gray-100 flex flex-col">
 
-          {/* Cabecera */}
-          <div className="flex justify-between items-center">
-            <p className="font-bold text-gray-800 text-xl">Factura Extraordinaria</p>
+        {/* Header azul */}
+        <div className="w-full shadow-sm" style={{ backgroundColor: AZUL }}>
+          <div className="max-w-[1600px] mx-auto px-8 py-4 flex items-center justify-between gap-4">
+            <p className="font-bold text-white text-xl">Factura Extraordinaria</p>
             <div className="flex gap-2">
               {filas.length > 0 && (
                 <button onClick={() => window.print()}
-                  className="px-4 py-2 text-sm font-semibold text-white rounded-lg"
+                  className="px-4 py-2 text-sm font-semibold text-white rounded-lg border border-white/30 hover:bg-white/10 transition-colors"
                   style={{ backgroundColor: "#16a34a" }}>
                   📷 Capturar
                 </button>
               )}
               <button onClick={() => router.push("/dashboard")}
-                className="flex items-center gap-2 text-sm font-semibold text-white px-4 py-2 rounded-lg"
-                style={{ backgroundColor: AZUL }}
-                onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#002d63")}
-                onMouseLeave={e => (e.currentTarget.style.backgroundColor = AZUL)}>
+                className="flex items-center gap-2 text-sm font-semibold text-white px-4 py-2 rounded-lg border border-white/30 transition-colors hover:bg-white/10">
                 ← Regresar
               </button>
             </div>
           </div>
+        </div>
+
+        <div className="flex-1 p-6 max-w-[1600px] mx-auto w-full flex flex-col gap-5">
 
           {/* Controles */}
           <div className="flex gap-3 items-start flex-wrap">
@@ -198,8 +220,9 @@ export default function FacturaExtraordinaria() {
             ) : (
               <div className="flex flex-col gap-3">
                 <div className="rounded-2xl overflow-hidden border-2" style={{ borderColor: AZUL }}>
-                  {/* Encabezado */}
-                  <div className="grid grid-cols-7 text-white text-xs font-bold px-3 py-3"
+
+                  {/* Encabezado — 8 columnas */}
+                  <div className="grid grid-cols-8 text-white text-xs font-bold px-3 py-3"
                     style={{ backgroundColor: AZUL }}>
                     <span className="text-center">#</span>
                     <span className="text-center">Bien/Servicio</span>
@@ -208,46 +231,99 @@ export default function FacturaExtraordinaria() {
                     <span className="text-center">Precio Unitario</span>
                     <span className="text-center">Subtotal</span>
                     <span className="text-center">Impuesto (IVA 12%)</span>
+                    <span className="text-center print:hidden">Acciones</span>
                   </div>
 
                   {/* Filas */}
                   {filas.map((fila, i) => {
                     const subtotal = fila.cantidad * fila.precio;
                     const iva = subtotal * 12 / 112;
+                    const enEdicion = editando === fila.codigo;
+                    const bg = i % 2 === 0 ? "#f0f6ff" : "#fff";
+                    const inputCls = "w-full text-center text-sm border rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-blue-400 bg-white";
+                    const borderEd = { borderColor: "#93c5fd", color: "#1e3a5f" };
+
                     return (
-                      <div key={fila.codigo} className="grid grid-cols-7 text-sm px-3 py-2 border-b items-center"
-                        style={{ borderColor: "#e0eaf8", backgroundColor: i % 2 === 0 ? "#f0f6ff" : "#fff", color: "#1e3a5f" }}>
+                      <div key={fila.codigo}
+                        className="grid grid-cols-8 text-sm px-3 py-2 border-b items-center"
+                        style={{ borderColor: "#e0eaf8", backgroundColor: bg, color: "#1e3a5f" }}>
+
+                        {/* # */}
                         <span className="text-center font-medium">{i + 1}</span>
+
+                        {/* Bien/Servicio */}
                         <span className="text-center">Bien</span>
+
+                        {/* Cantidad */}
                         <div className="flex items-center justify-center">
-                          <input
-                            type="number" min={0} step={1}
-                            value={fila.cantidad}
-                            onChange={e => editarCantidad(fila.codigo, e.target.value)}
-                            className="w-16 text-center text-sm border rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-blue-400"
-                            style={{ borderColor: "#c7d8f0", color: "#1e3a5f" }}
-                          />
+                          {enEdicion ? (
+                            <input type="number" min={0} step={1}
+                              value={fila.cantidad}
+                              onChange={e => editarFila(fila.codigo, "cantidad", e.target.value)}
+                              className={inputCls} style={borderEd} />
+                          ) : (
+                            <span>{fila.cantidad}</span>
+                          )}
                         </div>
-                        <span className="text-center">{fila.nombre}</span>
-                        <span className="text-center">Q{fila.precio.toFixed(2)}</span>
+
+                        {/* Descripcion */}
+                        <div className="flex items-center justify-center px-1">
+                          {enEdicion ? (
+                            <input type="text"
+                              value={fila.nombre}
+                              onChange={e => editarFila(fila.codigo, "nombre", e.target.value)}
+                              className={inputCls} style={borderEd} />
+                          ) : (
+                            <span className="text-center">{fila.nombre}</span>
+                          )}
+                        </div>
+
+                        {/* Precio Unitario */}
+                        <div className="flex items-center justify-center">
+                          {enEdicion ? (
+                            <input type="number" min={0} step={0.01}
+                              value={fila.precio}
+                              onChange={e => editarFila(fila.codigo, "precio", e.target.value)}
+                              className={inputCls} style={borderEd} />
+                          ) : (
+                            <span>Q{fila.precio.toFixed(2)}</span>
+                          )}
+                        </div>
+
+                        {/* Subtotal — siempre label */}
                         <span className="text-center font-semibold">Q{subtotal.toFixed(2)}</span>
-                        <div className="flex items-center justify-center gap-2">
-                          <span>Q{iva.toFixed(2)}</span>
-                          <button onClick={() => eliminarFila(fila.codigo)}
-                            className="text-red-400 hover:text-red-600 font-bold text-xs leading-none print:hidden"
-                            title="Eliminar fila">✕</button>
+
+                        {/* IVA — siempre label */}
+                        <span className="text-center">Q{iva.toFixed(2)}</span>
+
+                        {/* Acciones */}
+                        <div className="flex items-center justify-center gap-1.5 print:hidden">
+                          <button
+                            onClick={() => setEditando(enEdicion ? null : fila.codigo)}
+                            className="text-xs font-semibold px-2 py-1 rounded-lg text-white transition-colors"
+                            style={{ backgroundColor: enEdicion ? "#16a34a" : AZUL }}
+                            onMouseEnter={e => (e.currentTarget.style.backgroundColor = enEdicion ? "#15803d" : "#002d63")}
+                            onMouseLeave={e => (e.currentTarget.style.backgroundColor = enEdicion ? "#16a34a" : AZUL)}>
+                            {enEdicion ? "Guardar" : "Editar"}
+                          </button>
+                          <button
+                            onClick={() => setConfirmarEliminar(fila.codigo)}
+                            className="text-xs font-semibold px-2 py-1 rounded-lg text-white bg-red-500 hover:bg-red-600 transition-colors">
+                            Eliminar
+                          </button>
                         </div>
+
                       </div>
                     );
                   })}
 
                   {/* Total */}
-                  <div className="grid grid-cols-7 text-sm font-bold px-3 py-3 border-t-2"
+                  <div className="grid grid-cols-8 text-sm font-bold px-3 py-3 border-t-2"
                     style={{ borderColor: AZUL, backgroundColor: "#e8f0fe", color: AZUL }}>
-                    <span className="col-span-4 text-right pr-6">Total Factura:</span>
-                    <span className="text-center" />
+                    <span className="col-span-5 text-right pr-6">Total Factura:</span>
                     <span className="text-center">Q{totalSubtotal.toFixed(2)}</span>
                     <span className="text-center">Q{totalIva.toFixed(2)}</span>
+                    <span className="print:hidden" />
                   </div>
                 </div>
 

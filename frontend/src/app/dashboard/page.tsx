@@ -26,6 +26,7 @@ const secciones: Seccion[] = [
     subtitulo: "Vinculación de escuelas con opciones",
     items: [
       { label: "Asignación de Escuela - Opción", href: "/asignacion" },
+      { label: "Asignación de Alimentos Semanales - Escuela", href: "/asignacion-semanal" },
     ],
   },
   {
@@ -37,6 +38,7 @@ const secciones: Seccion[] = [
       { label: "Visualización General de Escuelas Opción para Empacar", href: "/listado-general" },
       { label: "Visualización de Opción para Proforma", href: "/proforma" },
       { label: "Total de Productos por Entrega", href: "/total-productos" },
+      { label: "Visualizar Surtido Semanal de Alimentos", href: "/visualizar-surtido" },
     ],
   },
   {
@@ -82,10 +84,15 @@ function IconoSeccion({ id }: { id: string }) {
 export default function Dashboard() {
   const router = useRouter();
   const [now, setNow] = useState(new Date());
+  const [usuario, setUsuario] = useState("");
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    setUsuario(localStorage.getItem("faccomer_usuario") || "admin");
   }, []);
 
   const fecha = now.toLocaleDateString("es-GT", {
@@ -94,17 +101,60 @@ export default function Dashboard() {
   const hora = now.toLocaleTimeString("es-GT");
 
   return (
-    <main className="min-h-screen bg-gray-100 flex items-center justify-center p-8">
-      <div className="w-full max-w-[1200px] bg-white rounded-3xl border border-gray-200 p-10 flex gap-8 shadow-md">
+    <main className="min-h-screen bg-gray-100 flex flex-col">
 
-        {/* Panel izquierdo — secciones */}
-        <div className="flex-1 grid grid-cols-2 gap-5">
+      {/* ── Header superior ── */}
+      <header className="w-full shadow-md" style={{ backgroundColor: AZUL }}>
+        <div className="max-w-[1400px] mx-auto px-8 py-5 flex items-center justify-between gap-6">
+
+          {/* Izquierda: logo + marca */}
+          <div className="flex items-center gap-5">
+            <div className="rounded-2xl overflow-hidden border-2 border-white/20 bg-white/10 p-1.5 shrink-0">
+              <Image src={logo} alt="FacComer" width={80} height={80} className="object-contain" />
+            </div>
+            <div>
+              <p className="text-white font-extrabold text-3xl tracking-widest leading-none">
+                FacComer
+              </p>
+              <p className="text-blue-200 text-xs font-semibold uppercase tracking-[0.25em] mt-1">
+                Platform · Comercializadora Blass
+              </p>
+            </div>
+          </div>
+
+          {/* Centro: reloj + fecha */}
+          <div className="flex flex-col items-center">
+            <p className="text-white font-bold text-2xl tabular-nums tracking-wide">{hora}</p>
+            <p className="text-blue-200 text-xs font-medium capitalize mt-0.5">{fecha}</p>
+          </div>
+
+          {/* Derecha: usuario */}
+          <div className="flex items-center gap-3">
+            <div className="flex flex-col items-end">
+              <p className="text-blue-200 text-xs font-semibold uppercase tracking-widest">Usuario</p>
+              <p className="text-white font-bold text-base capitalize">{usuario}</p>
+            </div>
+            <div className="w-10 h-10 rounded-full border-2 border-white/30 flex items-center justify-center shrink-0"
+              style={{ backgroundColor: "rgba(255,255,255,0.15)" }}>
+              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" strokeLinecap="round" />
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      {/* ── Contenido: secciones ── */}
+      <div className="flex-1 flex items-start justify-center p-8">
+        <div className="w-full max-w-[1400px] grid grid-cols-2 gap-5">
           {secciones.map((sec) => (
             <div
               key={sec.titulo}
-              className="flex flex-col rounded-2xl overflow-hidden border border-gray-200 shadow-sm"
+              className="flex flex-col rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-white"
             >
-              {/* Encabezado */}
+              {/* Encabezado sección */}
               <div className="px-5 py-4" style={{ backgroundColor: AZUL }}>
                 <div className="flex items-center gap-2.5 text-white">
                   <IconoSeccion id={sec.titulo} />
@@ -114,15 +164,15 @@ export default function Dashboard() {
               </div>
 
               {/* Items */}
-              <div className="flex flex-col gap-1.5 p-4 bg-white flex-1">
-                {sec.items.map((item) =>
+              <div className="flex flex-col flex-1 overflow-hidden rounded-b-2xl">
+                {sec.items.map((item, idx) =>
                   sec.titulo === "Facturación" ? (
                     <button
                       key={item.label}
                       onClick={() => item.href && router.push(item.href)}
                       disabled={!item.href}
-                      className="w-full py-3 px-5 text-sm font-semibold text-white rounded-xl transition-colors disabled:opacity-50"
-                      style={{ backgroundColor: AZUL }}
+                      className="w-full py-3 px-5 text-sm font-semibold text-white rounded-xl transition-colors disabled:opacity-50 mx-4 my-1.5"
+                      style={{ backgroundColor: AZUL, width: "calc(100% - 2rem)" }}
                       onMouseEnter={e => { if (item.href) e.currentTarget.style.backgroundColor = AZUL_HOVER; }}
                       onMouseLeave={e => (e.currentTarget.style.backgroundColor = AZUL)}
                     >
@@ -132,7 +182,13 @@ export default function Dashboard() {
                     <button
                       key={item.label}
                       onClick={() => router.push(item.href)}
-                      className="w-full text-left px-4 py-3 text-sm rounded-xl text-gray-700 font-medium transition-colors border border-transparent hover:border-blue-100 hover:bg-blue-50 hover:text-blue-800"
+                      className="w-full text-left px-5 py-3 text-sm font-medium transition-colors"
+                      style={{
+                        backgroundColor: idx % 2 === 0 ? "#eef4ff" : "#ffffff",
+                        color: "#1e3a5f",
+                      }}
+                      onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#dbeafe")}
+                      onMouseLeave={e => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? "#eef4ff" : "#ffffff")}
                     >
                       {item.label}
                     </button>
@@ -142,56 +198,8 @@ export default function Dashboard() {
             </div>
           ))}
         </div>
-
-        {/* Panel derecho — marca */}
-        <div
-          className="w-64 shrink-0 rounded-2xl flex flex-col items-center justify-between py-8 px-6 border-2"
-          style={{ borderColor: AZUL, background: "linear-gradient(160deg, #f0f6ff 0%, #ffffff 60%, #e8f0fe 100%)" }}
-        >
-          {/* Nombre plataforma */}
-          <div className="w-full text-center">
-            <div
-              className="inline-block px-5 py-2 rounded-xl mb-1"
-              style={{ backgroundColor: AZUL }}
-            >
-              <p className="text-white font-bold text-lg tracking-widest">FacComer</p>
-            </div>
-            <p className="text-xs font-semibold uppercase tracking-widest mt-2" style={{ color: AZUL }}>
-              Platform
-            </p>
-            <div className="mt-2 h-px w-12 mx-auto rounded" style={{ backgroundColor: AZUL, opacity: 0.3 }} />
-          </div>
-
-          {/* Logo */}
-          <div
-            className="rounded-2xl p-3 shadow-sm border"
-            style={{ borderColor: "#c7d8f0", backgroundColor: "#fff" }}
-          >
-            <Image
-              src={logo}
-              alt="FacComer Logo"
-              width={190}
-              height={190}
-              className="object-contain"
-            />
-          </div>
-
-          {/* Reloj y fecha */}
-          <div className="w-full text-center">
-            <div className="h-px w-12 mx-auto rounded mb-3" style={{ backgroundColor: AZUL, opacity: 0.3 }} />
-            <p
-              className="text-2xl font-bold tabular-nums"
-              style={{ color: AZUL }}
-            >
-              {hora}
-            </p>
-            <p className="text-xs font-medium mt-1 capitalize" style={{ color: "#b45309" }}>
-              {fecha}
-            </p>
-          </div>
-        </div>
-
       </div>
+
     </main>
   );
 }

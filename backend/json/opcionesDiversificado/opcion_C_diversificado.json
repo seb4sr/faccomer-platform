@@ -1,0 +1,7 @@
+{
+  "opcion": "C",
+  "nivel": "Diversificado",
+  "productos": [
+    { "codigo": "mai", "nombre": "Libras de maiz blanco de produccion local", "cantidad": 7, "precio": 2.5 }
+  ]
+}

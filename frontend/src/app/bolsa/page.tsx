@@ -2,49 +2,51 @@
 
 import { useRouter } from "next/navigation";
 
+const AZUL = "#003F87";
+
 export default function Bolsa() {
   const router = useRouter();
 
   return (
-    <main className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
-      <div className="w-full max-w-5xl bg-white rounded-3xl border border-gray-300 p-8 flex flex-col min-h-[520px]">
+    <main className="min-h-screen bg-gray-100 flex flex-col">
 
-        {/* Botón regresar */}
-        <div className="flex justify-end">
+      {/* Header azul */}
+      <div className="w-full shadow-sm" style={{ backgroundColor: AZUL }}>
+        <div className="max-w-5xl mx-auto px-8 py-4 flex items-center justify-between">
+          <p className="font-bold text-white text-xl">Gestión de Opción de Bolsa de Alimentos</p>
           <button
             onClick={() => router.push("/dashboard")}
-            className="flex items-center gap-2 text-sm font-semibold text-white px-4 py-2 rounded-lg transition-colors"
-            style={{ backgroundColor: "#003F87" }}
-            onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#002d63")}
-            onMouseLeave={e => (e.currentTarget.style.backgroundColor = "#003F87")}
+            className="flex items-center gap-2 text-sm font-semibold text-white px-4 py-2 rounded-lg border border-white/30 transition-colors hover:bg-white/10 shrink-0"
           >
             ← Regresar
           </button>
         </div>
-
-        {/* Contenido centrado */}
-        <div className="flex-1 flex flex-col items-center justify-center gap-6">
-          <p className="text-blue-600 font-semibold text-lg text-center">
-            Gestion de Opcion de Bolsa de Alimentos
-          </p>
-
-          <div className="flex flex-col gap-4 w-72">
-            <button
-              onClick={() => router.push("/bolsa/primaria")}
-              className="w-full border border-gray-800 rounded-lg py-3 px-6 text-center text-gray-800 hover:bg-gray-100 transition-colors text-sm font-medium"
-            >
-              Gestion de Opciones de Primaria
-            </button>
-            <button
-              onClick={() => router.push("/bolsa/diversificado")}
-              className="w-full border border-gray-800 rounded-lg py-3 px-6 text-center text-gray-800 hover:bg-gray-100 transition-colors text-sm font-medium"
-            >
-              Gestion de Opciones de Diversificado
-            </button>
-          </div>
-        </div>
-
       </div>
+
+      {/* Contenido */}
+      <div className="flex-1 flex items-center justify-center p-6">
+        <div className="flex flex-col items-center gap-6 w-72">
+          <button
+            onClick={() => router.push("/bolsa/primaria")}
+            className="w-full border-2 rounded-xl py-4 px-6 text-center font-semibold text-white transition-colors text-sm"
+            style={{ backgroundColor: AZUL, borderColor: AZUL }}
+            onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#002d63")}
+            onMouseLeave={e => (e.currentTarget.style.backgroundColor = AZUL)}
+          >
+            Gestión de Opciones de Primaria
+          </button>
+          <button
+            onClick={() => router.push("/bolsa/diversificado")}
+            className="w-full border-2 rounded-xl py-4 px-6 text-center font-semibold text-white transition-colors text-sm"
+            style={{ backgroundColor: AZUL, borderColor: AZUL }}
+            onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#002d63")}
+            onMouseLeave={e => (e.currentTarget.style.backgroundColor = AZUL)}
+          >
+            Gestión de Opciones de Diversificado
+          </button>
+        </div>
+      </div>
+
     </main>
   );
 }
