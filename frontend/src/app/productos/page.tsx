@@ -207,11 +207,16 @@ export default function Productos() {
 
                     {/* Nombre */}
                     <div className="col-span-2 px-1">
-                      <input
-                        value={enEdicion ? formEdit.nombre : String(prod.nombre)}
-                        onChange={e => setFormEdit({ ...formEdit, nombre: e.target.value })}
-                        disabled={!enEdicion}
-                        className={inputCls(enEdicion)} />
+                      {enEdicion ? (
+                        <input
+                          value={formEdit.nombre}
+                          onChange={e => setFormEdit({ ...formEdit, nombre: e.target.value })}
+                          className={inputCls(true)} />
+                      ) : (
+                        <p className="text-xs text-gray-700 text-left leading-snug break-words" title={String(prod.nombre)}>
+                          {String(prod.nombre)}
+                        </p>
+                      )}
                     </div>
 
                     {/* Precio Venta */}

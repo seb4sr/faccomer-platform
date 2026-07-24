@@ -2,16 +2,45 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { FelProgressModal, type EstadoPaso, type FelResultado, type Paso } from "../components/FelProgressModal";
+import type { FacturaPDFData } from "../utils/generarFacturaPDF";
 
 const AZUL = "#003F87";
+
+const PASOS_LABELS = ["Solicitando Token", "Firmando DTE", "Registrando en SAT"];
+
+function pasosIniciales(): Paso[] {
+  return PASOS_LABELS.map(label => ({ label, estado: "pendiente" as EstadoPaso }));
+}
 
 interface Escuela { codigo: string; nombre: string; nit: string; nivel: string; }
 interface FilaFactura { codigo: string; nombre: string; cantidad: number; precio: number; subtotal_total: number; clasificacion: string; unidad_medida: string; }
 interface DatosFactura { perecederos: FilaFactura[]; no_perecederos: FilaFactura[]; cantidad_alumnos: number; opciones: string[]; }
 
-function TablaSeccion({ titulo, filas, cantidadAlumnos }: { titulo: string; filas: FilaFactura[]; cantidadAlumnos: number; }) {
+interface ModalState {
+  open: boolean;
+  pasos: Paso[];
+  mensaje: string;
+  error: string;
+  resultado: FelResultado | null;
+  facturaData: Omit<FacturaPDFData, "resultado"> | null;
+}
+
+function modalInicial(): ModalState {
+  return { open: false, pasos: pasosIniciales(), mensaje: "", error: "", resultado: null, facturaData: null };
+}
+
+function TablaSeccion({
+  titulo, filas, cantidadAlumnos, onFacturar,
+}: {
+  titulo: string;
+  filas: FilaFactura[];
+  cantidadAlumnos: number;
+  onFacturar: () => void;
+}) {
   const totalSubtotal = filas.reduce((a, f) => a + f.cantidad * f.precio * cantidadAlumnos, 0);
   const totalIva = totalSubtotal * 12 / 112;
+
   return (
     <div className="flex-1 flex flex-col gap-3 min-w-0">
       <div className="border-2 rounded-xl px-4 py-2.5 text-center text-sm font-bold" style={{ borderColor: AZUL, color: AZUL }}>{titulo}</div>
@@ -53,10 +82,14 @@ function TablaSeccion({ titulo, filas, cantidadAlumnos }: { titulo: string; fila
           </div>
         )}
       </div>
-      <button className="w-full py-2.5 text-sm font-semibold text-white rounded-xl transition-colors"
+      <button
+        className="w-full py-2.5 text-sm font-semibold text-white rounded-xl transition-colors disabled:opacity-40"
         style={{ backgroundColor: AZUL }}
+        disabled={filas.length === 0 || cantidadAlumnos <= 0}
+        onClick={onFacturar}
         onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#002d63")}
-        onMouseLeave={e => (e.currentTarget.style.backgroundColor = AZUL)}>
+        onMouseLeave={e => (e.currentTarget.style.backgroundColor = AZUL)}
+      >
         Facturar
       </button>
     </div>
@@ -70,8 +103,10 @@ export default function Factura() {
   const [sugerencias, setSugerencias] = useState<Escuela[]>([]);
   const [escuela, setEscuela] = useState<Escuela | null>(null);
   const [carpeta, setCarpeta] = useState("32026");
+  const [fecha, setFecha] = useState(() => new Date().toISOString().slice(0, 10));
   const [datos, setDatos] = useState<DatosFactura | null>(null);
   const [cantidadAlumnos, setCantidadAlumnos] = useState(0);
+  const [modal, setModal] = useState<ModalState>(modalInicial);
 
   useEffect(() => {
     fetch("http://localhost:5000/api/v1/escuelas").then(r => r.json()).then(setEscuelas);
@@ -97,6 +132,95 @@ export default function Factura() {
     setCantidadAlumnos(data.cantidad_alumnos);
   }
 
+  async function handleFacturar(filas: FilaFactura[], tipo: "Pere" | "NoPere") {
+    if (!escuela || !filas.length || cantidadAlumnos <= 0) return;
+
+    const filasPDF = filas.map(f => ({ nombre: f.nombre, cantidad: f.cantidad, precio: f.precio }));
+    setModal({
+      open: true,
+      pasos: pasosIniciales(),
+      mensaje: "",
+      error: "",
+      resultado: null,
+      facturaData: {
+        escuela: { nombre: escuela.nombre, nit: escuela.nit, codigo: escuela.codigo },
+        filas: filasPDF,
+        cantidadAlumnos,
+        fecha,
+        carpeta,
+        tipo,
+      },
+    });
+
+    const body = JSON.stringify({
+      escuela,
+      filas: filasPDF,
+      cantidad_alumnos: cantidadAlumnos,
+      fecha,
+    });
+
+    try {
+      const resp = await fetch("http://localhost:5000/api/v1/fel/facturar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+      });
+
+      if (!resp.ok || !resp.body) {
+        throw new Error(`Error del servidor: ${resp.status}`);
+      }
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const partes = buf.split("\n\n");
+        buf = partes.pop() ?? "";
+        for (const parte of partes) {
+          if (!parte.startsWith("data: ")) continue;
+          const ev = JSON.parse(parte.slice(6));
+          procesarEvento(ev);
+        }
+      }
+    } catch (err) {
+      setModal(prev => ({
+        ...prev,
+        error: err instanceof Error ? err.message : "Error de conexión con el servidor",
+        pasos: prev.pasos.map(p => p.estado === "procesando" ? { ...p, estado: "error" } : p),
+      }));
+    }
+  }
+
+  function procesarEvento(ev: Record<string, unknown>) {
+    if (ev.error) {
+      setModal(prev => ({
+        ...prev,
+        error: String(ev.error),
+        pasos: prev.pasos.map(p => p.estado === "procesando" ? { ...p, estado: "error" as EstadoPaso } : p),
+      }));
+      return;
+    }
+    if (ev.completado) {
+      setModal(prev => ({ ...prev, resultado: ev.resultado as FelResultado }));
+      return;
+    }
+    if (ev.paso != null) {
+      const idx = (ev.paso as number) - 1;
+      setModal(prev => ({
+        ...prev,
+        mensaje: String(ev.mensaje ?? ""),
+        pasos: prev.pasos.map((p, i) => {
+          if (i === idx) return { ...p, estado: ev.estado as EstadoPaso };
+          return p;
+        }),
+      }));
+    }
+  }
+
   const precioOpcion = datos
     ? [...datos.perecederos, ...datos.no_perecederos].reduce((a, f) => a + f.cantidad * f.precio, 0)
     : 0;
@@ -112,6 +236,16 @@ export default function Factura() {
           #area-factura { position: fixed; top: 0; left: 0; width: 100%; padding: 24px; box-sizing: border-box; }
         }
       `}</style>
+
+      <FelProgressModal
+        isOpen={modal.open}
+        pasos={modal.pasos}
+        mensaje={modal.mensaje}
+        error={modal.error}
+        resultado={modal.resultado}
+        facturaData={modal.facturaData}
+        onClose={() => setModal(modalInicial())}
+      />
 
       <main className="min-h-screen bg-gray-100 flex flex-col">
 
@@ -147,6 +281,11 @@ export default function Factura() {
               <span className="text-sm font-semibold text-blue-100">Entrega</span>
               <input value={carpeta} onChange={e => setCarpeta(e.target.value)} placeholder="32026"
                 className="bg-white rounded-lg px-3 py-2 text-sm text-center w-28 focus:outline-none focus:ring-2 focus:ring-blue-300 text-black font-medium" />
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-semibold text-blue-100">Fecha</span>
+              <input type="date" value={fecha} onChange={e => setFecha(e.target.value)}
+                className="bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 text-black font-medium" />
             </div>
             <button onClick={buscar} disabled={!escuela}
               className="px-6 py-2 text-sm font-semibold text-white rounded-lg border border-white/30 hover:bg-white/10 disabled:opacity-40 transition-colors">
@@ -205,8 +344,18 @@ export default function Factura() {
           <div id="area-factura" className="flex-1">
             {datos ? (
               <div className="flex gap-8">
-                <TablaSeccion titulo="Tabla de Factura para Perecederos" filas={datos.perecederos} cantidadAlumnos={cantidadAlumnos} />
-                <TablaSeccion titulo="Tabla de Factura para No Perecederos" filas={datos.no_perecederos} cantidadAlumnos={cantidadAlumnos} />
+                <TablaSeccion
+                  titulo="Tabla de Factura para Perecederos"
+                  filas={datos.perecederos}
+                  cantidadAlumnos={cantidadAlumnos}
+                  onFacturar={() => handleFacturar(datos.perecederos, "Pere")}
+                />
+                <TablaSeccion
+                  titulo="Tabla de Factura para No Perecederos"
+                  filas={datos.no_perecederos}
+                  cantidadAlumnos={cantidadAlumnos}
+                  onFacturar={() => handleFacturar(datos.no_perecederos, "NoPere")}
+                />
               </div>
             ) : (
               <p className="text-center text-gray-400 text-sm mt-20">Selecciona una escuela y carpeta de entrega, luego presiona Buscar</p>

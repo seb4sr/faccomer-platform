@@ -43,22 +43,52 @@ function TarjetaEscuela({ entrada }: { entrada: EntradaEscuela }) {
   );
 }
 
+type Nivel = "Primaria" | "Diversificado";
+type OpcionFiltro = "A" | "B" | "C" | "D";
+const OPCIONES: OpcionFiltro[] = ["A", "B", "C", "D"];
+
 export default function ListadoGeneral() {
   const router = useRouter();
   const [carpeta, setCarpeta] = useState("");
   const [lista, setLista] = useState<EntradaEscuela[]>([]);
   const [cargando, setCargando] = useState(false);
   const [buscado, setBuscado] = useState(false);
+  const [filtroNivel, setFiltroNivel] = useState<Nivel | null>(null);
+  const [filtroOpcion, setFiltroOpcion] = useState<OpcionFiltro | null>(null);
 
   async function buscar() {
     if (!carpeta.trim()) return;
     setCargando(true); setBuscado(false); setLista([]);
+    setFiltroNivel(null); setFiltroOpcion(null);
     try {
       const res = await fetch(`http://localhost:5000/api/v1/empacar-general/${carpeta.trim()}`);
       setLista(await res.json());
     } catch { setLista([]); }
     finally { setCargando(false); setBuscado(true); }
   }
+
+  function toggleNivel(valor: Nivel) {
+    setFiltroNivel(prev => prev === valor ? null : valor);
+  }
+
+  function toggleOpcion(valor: OpcionFiltro) {
+    setFiltroOpcion(prev => prev === valor ? null : valor);
+  }
+
+  const visibles = lista.filter(e =>
+    (!filtroNivel || e.nivel === filtroNivel) &&
+    (!filtroOpcion || e.opcion === filtroOpcion)
+  );
+
+  const btnFiltro = (label: string, activo: boolean, onClick: () => void) => (
+    <button key={label} onClick={onClick}
+      className="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors"
+      style={activo
+        ? { backgroundColor: "rgba(255,255,255,0.2)", color: "#fff", borderColor: "rgba(255,255,255,0.4)" }
+        : { backgroundColor: "transparent", color: "#bfdbfe", borderColor: "rgba(255,255,255,0.25)" }}>
+      {label}
+    </button>
+  );
 
   return (
     <main className="min-h-screen bg-gray-100 flex flex-col">
@@ -89,10 +119,24 @@ export default function ListadoGeneral() {
           {lista.length > 0 && (
             <div className="flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-4 py-2">
               <span className="text-sm font-semibold text-blue-100">Escuelas</span>
-              <span className="text-lg font-bold text-white">{lista.length}</span>
+              <span className="text-lg font-bold text-white">{visibles.length}</span>
             </div>
           )}
         </div>
+
+        {lista.length > 0 && (
+          <div className="max-w-7xl mx-auto px-8 pb-4 flex items-center gap-5 flex-wrap">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-blue-100">Nivel</span>
+              {btnFiltro("Primaria", filtroNivel === "Primaria", () => toggleNivel("Primaria"))}
+              {btnFiltro("Diversificado", filtroNivel === "Diversificado", () => toggleNivel("Diversificado"))}
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-blue-100">Opcion</span>
+              {OPCIONES.map(op => btnFiltro(`Opcion ${op}`, filtroOpcion === op, () => toggleOpcion(op)))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Contenido */}
@@ -100,9 +144,12 @@ export default function ListadoGeneral() {
         {buscado && lista.length === 0 && (
           <p className="text-center text-gray-400 text-sm mt-10">No se encontraron asignaciones para esta entrega.</p>
         )}
-        {lista.length > 0 && (
+        {lista.length > 0 && visibles.length === 0 && (
+          <p className="text-center text-gray-400 text-sm mt-10">No hay escuelas que coincidan con el filtro seleccionado.</p>
+        )}
+        {visibles.length > 0 && (
           <div className="grid grid-cols-2 gap-6">
-            {lista.map((entrada) => (
+            {visibles.map((entrada) => (
               <TarjetaEscuela key={`${entrada.nit}-${entrada.opcion}`} entrada={entrada} />
             ))}
           </div>

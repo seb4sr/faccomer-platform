@@ -114,7 +114,14 @@ export default function TotalProductos() {
     [productosAgregados, productosSeleccionados, filtro]
   );
 
-  const totalUnidades = productosMostrados.reduce((a, p) => a + p.total_unidades, 0);
+  const totalAlumnosSeleccionados = useMemo(
+    () => escuelas.filter(e => seleccionadas.has(e.nit)).reduce((a, e) => a + e.cantidad_alumnos, 0),
+    [escuelas, seleccionadas]
+  );
+  const totalAlumnosGeneral = useMemo(
+    () => escuelas.reduce((a, e) => a + e.cantidad_alumnos, 0),
+    [escuelas]
+  );
 
   function toggleEscuela(nit: string) {
     setSeleccionadas(prev => { const n = new Set(prev); n.has(nit) ? n.delete(nit) : n.add(nit); return n; });
@@ -252,13 +259,14 @@ export default function TotalProductos() {
                 <p className="text-xs text-gray-500">de {escuelas.length}</p>
               </div>
               <div className="rounded-2xl p-4 flex flex-col items-center gap-2 border-2" style={{ borderColor: AZUL, backgroundColor: "#e8f0fe" }}>
+                <p className="text-xs font-bold text-center" style={{ color: AZUL }}>Alumnos Seleccionados</p>
+                <p className="text-2xl font-bold" style={{ color: AZUL }}>{totalAlumnosSeleccionados.toLocaleString()}</p>
+                <p className="text-xs text-gray-500">de {totalAlumnosGeneral.toLocaleString()}</p>
+              </div>
+              <div className="rounded-2xl p-4 flex flex-col items-center gap-2 border-2" style={{ borderColor: AZUL, backgroundColor: "#e8f0fe" }}>
                 <p className="text-xs font-bold text-center" style={{ color: AZUL }}>Productos visibles</p>
                 <p className="text-2xl font-bold" style={{ color: AZUL }}>{productosAgregados.filter(p => productosSeleccionados.has(p.codigo)).length}</p>
                 <p className="text-xs text-gray-500">de {productosAgregados.length}</p>
-              </div>
-              <div className="rounded-2xl p-4 flex flex-col items-center gap-2 border-2" style={{ borderColor: AZUL, backgroundColor: "#e8f0fe" }}>
-                <p className="text-xs font-bold text-center" style={{ color: AZUL }}>Total Unidades</p>
-                <p className="text-2xl font-bold" style={{ color: AZUL }}>{totalUnidades.toLocaleString()}</p>
               </div>
             </div>
           </div>

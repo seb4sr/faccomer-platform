@@ -1,0 +1,87 @@
+{
+  "carpeta": "42026",
+  "nit": "22444971",
+  "codigo_escuela": "pin",
+  "opcion": "B",
+  "cantidad_alumnos": 208,
+  "filas": [
+    {
+      "codigo": "fri",
+      "nombre": "Libras de frijol en grano de produccion local",
+      "cantidad": "4",
+      "precio": "5.25"
+    },
+    {
+      "codigo": "arr",
+      "nombre": "Libras de arroz blanco en grano",
+      "cantidad": "2",
+      "precio": "5.5"
+    },
+    {
+      "codigo": "pla1",
+      "nombre": "Unidades de plátano semi-maduro grande",
+      "cantidad": "4",
+      "precio": "3.5"
+    },
+    {
+      "codigo": "mosh",
+      "nombre": "Avena en hojuela (mosh QUAKER) paquete de 360gr",
+      "cantidad": "1",
+      "precio": "11"
+    },
+    {
+      "codigo": "inc",
+      "nombre": "Harina de mezclas vegetales nutricionalmente mejoradas (INCAPARINA) paquete de 450gr",
+      "cantidad": "1",
+      "precio": "11.75"
+    },
+    {
+      "codigo": "hue",
+      "nombre": "Unidades de huevo fresco blanco,  de gallina de producción local*",
+      "cantidad": "30",
+      "precio": "1.5"
+    },
+    {
+      "codigo": "manz",
+      "nombre": "Libra de manzana criolla",
+      "cantidad": "1",
+      "precio": "12"
+    },
+    {
+      "codigo": "tom",
+      "nombre": "Libras de tomate rojo de cocina mediano",
+      "cantidad": "3",
+      "precio": "5"
+    },
+    {
+      "codigo": "pep",
+      "nombre": "Unidades de pepino",
+      "cantidad": "3",
+      "precio": "3.5"
+    },
+    {
+      "codigo": "ace",
+      "nombre": "Botella de aceite IDEAL de 445 ml",
+      "cantidad": "1",
+      "precio": "14.75"
+    },
+    {
+      "codigo": "mas",
+      "nombre": "Harina de maiz mixtalizada (MASECA)",
+      "cantidad": "2",
+      "precio": "11.5"
+    },
+    {
+      "codigo": "pin",
+      "nombre": "Unidades de Piña",
+      "cantidad": "1",
+      "precio": "12"
+    },
+    {
+      "codigo": "zan",
+      "nombre": "Unidades de Zanahoria",
+      "cantidad": "3.75",
+      "precio": "4"
+    }
+  ]
+}

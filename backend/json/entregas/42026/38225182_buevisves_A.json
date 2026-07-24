@@ -1,20 +1,20 @@
 {
   "carpeta": "42026",
-  "nit": "123456",
-  "codigo_escuela": "pru",
+  "nit": "38225182",
+  "codigo_escuela": "buevisves",
   "opcion": "A",
-  "cantidad_alumnos": 195,
+  "cantidad_alumnos": 108,
   "filas": [
     {
       "codigo": "mai",
       "nombre": "Libras de maiz blanco de produccion local",
-      "cantidad": "5",
+      "cantidad": "6",
       "precio": "2.5"
     },
     {
       "codigo": "fri",
       "nombre": "Libras de frijol en grano de produccion local",
-      "cantidad": "4",
+      "cantidad": "3",
       "precio": "5.25"
     },
     {
@@ -26,14 +26,8 @@
     {
       "codigo": "pla1",
       "nombre": "Unidades de plátano semi-maduro grande",
-      "cantidad": "3",
+      "cantidad": "4",
       "precio": "3.5"
-    },
-    {
-      "codigo": "cor",
-      "nombre": "Paquetes de 400 gramos Harina de corazon de trigo Maely",
-      "cantidad": "1",
-      "precio": "7.75"
     },
     {
       "codigo": "lech",
@@ -50,20 +44,8 @@
     {
       "codigo": "manz",
       "nombre": "Libra de manzana criolla",
-      "cantidad": "1",
+      "cantidad": "2",
       "precio": "12"
-    },
-    {
-      "codigo": "san1",
-      "nombre": "Unidades de Sandia (1)",
-      "cantidad": "1",
-      "precio": "12"
-    },
-    {
-      "codigo": "ceb",
-      "nombre": "Libras de cebolla",
-      "cantidad": "3",
-      "precio": "5"
     },
     {
       "codigo": "tom",
@@ -82,6 +64,12 @@
       "nombre": "Botella de aceite IDEAL de 445 ml",
       "cantidad": "1",
       "precio": "14.75"
+    },
+    {
+      "codigo": "mosh",
+      "nombre": "Avena en hojuela (mosh QUAKER) paquete de 360gr",
+      "cantidad": "2",
+      "precio": "11"
     }
   ]
 }

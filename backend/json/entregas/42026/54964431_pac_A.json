@@ -1,0 +1,75 @@
+{
+  "carpeta": "42026",
+  "nit": "54964431",
+  "codigo_escuela": "pac",
+  "opcion": "A",
+  "cantidad_alumnos": 9,
+  "filas": [
+    {
+      "codigo": "mai",
+      "nombre": "Libras de maiz blanco de produccion local",
+      "cantidad": "6",
+      "precio": "2.5"
+    },
+    {
+      "codigo": "fri",
+      "nombre": "Libras de frijol en grano de produccion local",
+      "cantidad": "3",
+      "precio": "5.25"
+    },
+    {
+      "codigo": "fid",
+      "nombre": "Paquetes de 200 gramos de pasta (fideo ITALIANA)",
+      "cantidad": "3",
+      "precio": "3.25"
+    },
+    {
+      "codigo": "pla1",
+      "nombre": "Unidades de plátano semi-maduro grande",
+      "cantidad": "4",
+      "precio": "3.5"
+    },
+    {
+      "codigo": "lech",
+      "nombre": "Paquete de 350 gr Leche de vaca en polvo (DOS PINOS)",
+      "cantidad": "1",
+      "precio": "30.25"
+    },
+    {
+      "codigo": "hue",
+      "nombre": "Unidades de huevo fresco blanco,  de gallina de producción local*",
+      "cantidad": "30",
+      "precio": "1.5"
+    },
+    {
+      "codigo": "manz",
+      "nombre": "Libra de manzana criolla",
+      "cantidad": "2",
+      "precio": "12"
+    },
+    {
+      "codigo": "tom",
+      "nombre": "Libras de tomate rojo de cocina mediano",
+      "cantidad": "3",
+      "precio": "5"
+    },
+    {
+      "codigo": "pep",
+      "nombre": "Unidades de pepino",
+      "cantidad": "3",
+      "precio": "3.5"
+    },
+    {
+      "codigo": "ace",
+      "nombre": "Botella de aceite IDEAL de 445 ml",
+      "cantidad": "1",
+      "precio": "14.75"
+    },
+    {
+      "codigo": "mosh",
+      "nombre": "Avena en hojuela (mosh QUAKER) paquete de 360gr",
+      "cantidad": "2",
+      "precio": "11"
+    }
+  ]
+}

@@ -1,38 +1,230 @@
 [
-  { "codigo": "pamp", "nombre": "Pampumay", "nit": "45816115", "nivel": "Primaria" },
-  { "codigo": "urba", "nombre": "Urbana", "nit": "2242928K", "nivel": "Primaria" },
-  { "codigo": "agua", "nombre": "Aguacate Telesecundaria", "nit": "94626030", "nivel": "Diversificado" },
-  { "codigo": "buevistele", "nombre": "Buena Vista Telesecundaria", "nit": "94689717", "nivel": "Diversificado" },
-  { "codigo": "buevispri", "nombre": "Buena Vista Primaria", "nit": "22391320", "nivel": "Primaria" },
-  { "codigo": "cam", "nombre": "La Campana", "nit": "36054968", "nivel": "Primaria" },
-  { "codigo": "rio", "nombre": "Rio Chaparron", "nit": "48966282", "nivel": "Primaria" },
-  { "codigo": "cei", "nombre": "Ceiba", "nit": "22390510", "nivel": "Primaria" },
-  { "codigo": "cua", "nombre": "Cuajilote", "nit": "71906134", "nivel": "Primaria" },
-  { "codigo": "dur", "nombre": "Durazno", "nit": "22426604", "nivel": "Primaria" },
-  { "codigo": "esp", "nombre": "El Espino", "nit": "37370197", "nivel": "Primaria" },
-  { "codigo": "est", "nombre": "Estrella", "nit": "30135338", "nivel": "Primaria" },
-  { "codigo": "flo", "nombre": "Flor de Cafe", "nit": "96236140", "nivel": "Primaria" },
-  { "codigo": "pla", "nombre": "Plan de Lazaro", "nit": "98714694", "nivel": "Primaria" },
-  { "codigo": "lom", "nombre": "La Loma", "nit": "46052585", "nivel": "Primaria" },
-  { "codigo": "man", "nombre": "Manzanilla", "nit": "98547992", "nivel": "Primaria" },
-  { "codigo": "pie", "nombre": "Piedras Negras", "nit": "94606501", "nivel": "Diversificado" },
-  { "codigo": "ald", "nombre": "Aldea Nueva", "nit": "22440577", "nivel": "Primaria" },
-  { "codigo": "san", "nombre": "San Nicolas", "nit": "22431683", "nivel": "Primaria" },
-  { "codigo": "pac", "nombre": "Pacayal", "nit": "54964431", "nivel": "Primaria" },
-  { "codigo": "pas", "nombre": "Pastoria", "nit": "22447830", "nivel": "Primaria" },
-  { "codigo": "pin", "nombre": "Pinalito Pirmaria", "nit": "22444971", "nivel": "Primaria" },
-  { "codigo": "pintel", "nombre": "Pinalito Telesecundaria", "nit": "94520119", "nivel": "Diversificado" },
-  { "codigo": "que", "nombre": "Quequesquillo", "nit": "22440925", "nivel": "Primaria" },
-  { "codigo": "lag", "nombre": "Laguna Seca", "nit": "101791313", "nivel": "Diversificado" },
-  { "codigo": "tec", "nombre": "Instituto Tecnologico", "nit": "120345870", "nivel": "Diversificado" },
-  { "codigo": "urb", "nombre": "Zapote", "nit": "22444912", "nivel": "Primaria" },
-  { "codigo": "zun", "nombre": "Zunzo", "nit": "33188734", "nivel": "Primaria" },
-  { "codigo": "zuntel", "nombre": "Zunzo Telesecundaria", "nit": "98227343", "nivel": "Diversificado" },
-  { "codigo": "pru", "nombre": "Escuela de Pruebas", "nit": "123456", "nivel": "Primaria" },
-  { "codigo": "pru2", "nombre": "Escuela de Pruebas 2", "nit": "1234567", "nivel": "Diversificado" },
-  { "codigo": "hie", "nombre": "Hierba Buena", "nit": "96549580", "nivel": "Diversificado" },
-  { "codigo": "escopcadiver", "nombre": "Escuela Diversificado OPC A", "nit": "aaaaaaaaa", "nivel": "Diversificado" },
-  { "codigo": "escopcbdiver", "nombre": "Escuela Diversificado OPC B", "nit": "bbbbbbbbbb", "nivel": "Diversificado" },
-  { "codigo": "escopcapri", "nombre": "Escuea Prumaria Opc A", "nit": "apru", "nivel": "Primaria" },
-  { "codigo": "escopcbpri", "nombre": "Escuela Primaria Opc B", "nit": "bpri", "nivel": "Primaria" }
+  {
+    "codigo": "pamp",
+    "nombre": "Pampumay",
+    "nit": "45816115",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "urba",
+    "nombre": "Urbana",
+    "nit": "2242928K",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "agua",
+    "nombre": "Aguacate Telesecundaria",
+    "nit": "94626030",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "buevistele",
+    "nombre": "Buena Vista Telesecundaria",
+    "nit": "94689717",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "buevispri",
+    "nombre": "Buena Vista Primaria matutina",
+    "nit": "22391320",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "cam",
+    "nombre": "La Campana",
+    "nit": "36054968",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "rio",
+    "nombre": "Rio Chaparron",
+    "nit": "48966282",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "cei",
+    "nombre": "Ceiba",
+    "nit": "22390510",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "cua",
+    "nombre": "Cuajilote",
+    "nit": "71906134",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "dur",
+    "nombre": "Durazno",
+    "nit": "22426604",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "esp",
+    "nombre": "El Espino",
+    "nit": "37370197",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "est",
+    "nombre": "Estrella",
+    "nit": "30135338",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "flo",
+    "nombre": "Flor de Cafe",
+    "nit": "96236140",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "pla",
+    "nombre": "Plan de Lazaro",
+    "nit": "98714694",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "lom",
+    "nombre": "La Loma",
+    "nit": "46052585",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "man",
+    "nombre": "Manzanilla",
+    "nit": "98547992",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "pie",
+    "nombre": "Piedras Negras",
+    "nit": "94606501",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "ald",
+    "nombre": "Aldea Nueva",
+    "nit": "22440577",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "san",
+    "nombre": "San Nicolas",
+    "nit": "22431683",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "pac",
+    "nombre": "Pacayal",
+    "nit": "54964431",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "pas",
+    "nombre": "Pastoria",
+    "nit": "22447830",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "pin",
+    "nombre": "Pinalito Pirmaria",
+    "nit": "22444971",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "pintel",
+    "nombre": "Pinalito Telesecundaria",
+    "nit": "94520119",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "que",
+    "nombre": "Quequesquillo",
+    "nit": "22440925",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "lag",
+    "nombre": "Laguna Seca",
+    "nit": "101791313",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "tec",
+    "nombre": "Instituto Tecnologico",
+    "nit": "120345870",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "urb",
+    "nombre": "Zapote",
+    "nit": "22444912",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "zun",
+    "nombre": "Zunzo",
+    "nit": "33188734",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "zuntel",
+    "nombre": "Zunzo Telesecundaria",
+    "nit": "98227343",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "pru",
+    "nombre": "Escuela de Pruebas",
+    "nit": "123456",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "pru2",
+    "nombre": "Escuela de Pruebas 2",
+    "nit": "1234567",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "hie",
+    "nombre": "Hierba Buena",
+    "nit": "96549580",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "escopcadiver",
+    "nombre": "Escuela Diversificado OPC A",
+    "nit": "aaaaaaaaa",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "escopcbdiver",
+    "nombre": "Escuela Diversificado OPC B",
+    "nit": "bbbbbbbbbb",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "escopcapri",
+    "nombre": "Escuela Primaria OPC A",
+    "nit": "apru",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "escopcbpri",
+    "nombre": "Escuela Primaria OPC B",
+    "nit": "bpri",
+    "nivel": "Primaria"
+  },
+  {
+    "codigo": "santtele",
+    "nombre": "Santo Domingo Tele",
+    "nit": "94592314",
+    "nivel": "Diversificado"
+  },
+  {
+    "codigo": "buevisves",
+    "nombre": "Buena Vista Primaria Vespertina",
+    "nit": "38225182",
+    "nivel": "Primaria"
+  }
 ]

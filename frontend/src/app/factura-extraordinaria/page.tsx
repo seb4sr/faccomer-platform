@@ -25,6 +25,8 @@ export default function FacturaExtraordinaria() {
   const [busquedaProducto, setBusquedaProducto] = useState("");
   const [sugerenciasProducto, setSugerenciasProducto] = useState<Producto[]>([]);
 
+  const [fecha, setFecha] = useState(() => new Date().toISOString().slice(0, 10));
+
   const [filas, setFilas] = useState<FilaFactura[]>([]);
   const [editando, setEditando] = useState<string | null>(null);
   const [confirmarEliminar, setConfirmarEliminar] = useState<string | null>(null);
@@ -120,7 +122,13 @@ export default function FacturaExtraordinaria() {
         <div className="w-full shadow-sm" style={{ backgroundColor: AZUL }}>
           <div className="max-w-[1600px] mx-auto px-8 py-4 flex items-center justify-between gap-4">
             <p className="font-bold text-white text-xl">Factura Extraordinaria</p>
-            <div className="flex gap-2">
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-semibold text-blue-100">Fecha</span>
+                <input type="date" value={fecha} onChange={e => setFecha(e.target.value)}
+                  className="bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 text-black font-medium" />
+              </div>
+              <div className="flex gap-2">
               {filas.length > 0 && (
                 <button onClick={() => window.print()}
                   className="px-4 py-2 text-sm font-semibold text-white rounded-lg border border-white/30 hover:bg-white/10 transition-colors"
@@ -132,6 +140,7 @@ export default function FacturaExtraordinaria() {
                 className="flex items-center gap-2 text-sm font-semibold text-white px-4 py-2 rounded-lg border border-white/30 transition-colors hover:bg-white/10">
                 ← Regresar
               </button>
+              </div>
             </div>
           </div>
         </div>

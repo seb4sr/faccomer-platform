@@ -85,7 +85,7 @@ export default function Escuelas() {
       {/* Header azul */}
       <div className="w-full shadow-sm" style={{ backgroundColor: AZUL }}>
         <div className="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
-          <p className="font-bold text-white text-xl">Gestión de Escuelas</p>
+          <p className="font-bold text-white text-xl">Registro de Escuelas</p>
           <button
             onClick={() => router.push("/dashboard")}
             className="flex items-center gap-2 text-sm font-semibold text-white px-4 py-2 rounded-lg border border-white/30 transition-colors hover:bg-white/10"
@@ -101,7 +101,7 @@ export default function Escuelas() {
 
           {/* Panel izquierdo — formulario */}
           <div className="w-72 border border-gray-400 rounded-2xl flex flex-col items-center p-6 gap-4 shrink-0">
-            <p className="text-yellow-600 font-semibold text-base">Registro de Escuela</p>
+            <p className="text-yellow-600 font-semibold text-base">Añadir escuela al registro</p>
             <form onSubmit={handleRegistrar} className="flex flex-col gap-3 w-full">
               <input name="nombre" value={form.nombre} onChange={handleChange} placeholder="Nombre"
                 className="border border-gray-400 rounded-lg py-2 px-4 text-center text-yellow-600 placeholder-yellow-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 w-full" />
